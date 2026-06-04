@@ -11,13 +11,13 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
     <!-- Ionicons -->
-    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="https://ionicframework.com">
     <!-- icheck bootstrap -->
     <link rel="stylesheet" href="/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
     <!-- Theme style -->
     <link rel="stylesheet" href="/dist/css/adminlte.min.css">
     <!-- Google Font: Source Sans Pro -->
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 
 <body class="hold-transition login-page">
@@ -30,9 +30,11 @@
             <div class="card-body login-card-body">
                 <p class="login-box-msg">Sign in to start your session</p>
 
-                <form action="../../index3.html" method="post">
+                <form action="/authadmin" method="post">
+                    @csrf
                     <div class="input-group mb-3">
-                        <input type="email" class="form-control" placeholder="Email">
+                        <!-- DI SINI: name="email" (Sudah pakai '=' bukan '-') -->
+                        <input type="email" name="email" class="form-control" placeholder="Email">
                         <div class="input-group-append">
                             <div class="input-group-text">
                                 <span class="fas fa-envelope"></span>
@@ -40,7 +42,8 @@
                         </div>
                     </div>
                     <div class="input-group mb-3">
-                        <input type="password" class="form-control" placeholder="Password">
+                        <!-- DI SINI: name="password" (Sudah pakai '=' bukan '-') -->
+                        <input type="password" name="password" class="form-control" placeholder="Password">
                         <div class="input-group-append">
                             <div class="input-group-text">
                                 <span class="fas fa-lock"></span>
@@ -50,7 +53,7 @@
                     <div class="row">
                         <!-- /.col -->
                         <div class="col-12">
-                            <a href="dashboard.html" class="btn btn-outline-secondary btn-block" style="border-radius: 20px;"> <li class="fa fa-sign-in-alt"></li> Sign In</a>
+                            <button type="submit" class="btn btn-outline-secondary btn-block" style="border-radius: 20px;"> <i class="fa fa-sign-in-alt"></i> Sign In</button>
                         </div>
                         <!-- /.col -->
                     </div>

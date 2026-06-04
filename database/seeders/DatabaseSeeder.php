@@ -17,9 +17,25 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // DIPERBAIKI: Mengubah '-' menjadi '=' dan '->' menjadi '=>'
+        $dataNewAdmin = [
+            'nik'           => '123456',
+            'name'          => 'neng tika',
+            'jeniskelamin'  => 'Perempuan',
+            'alamat'        => 'Jl.Indonesia Raya',
+            'notelepon'     => '0814444444',
+            'role'          => 'Admin',
+            'email'         => 'nengtikaadyy@gmail.com',
+            'password'      => bcrypt('123456')
+        ];
+
+        User::create($dataNewAdmin);
+    }
+    public function signoutadmin(Request $request)
+    {
+        $request ->session()->invalidate();
+        $request ->session()->regenerate();
+        return redirect('/loginadmin');
+        
     }
 }

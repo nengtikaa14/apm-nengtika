@@ -29,7 +29,10 @@ Route::get('/generatereport/periode', [GenerateReportController::class, 'periode
 Route::get('/generatereport/rekap', [GenerateReportController::class, 'rekap']);
 Route::get('/profile', [ProfileController::class, 'index']);
 Route::get('/profile/detail', [ProfileController::class, 'detail']);
-Route::get('/loginAdmin', [LoginAdminController::class, 'index']);
+Route::get('/loginadmin', [LoginAdminController::class, 'index']);
 
 Route::resource('/pengaduanku', UserPengaduankuController::class);
 Route::get('/profileusers',[UserProfileController::class, 'index']);
+
+//Authetication Admin
+Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
