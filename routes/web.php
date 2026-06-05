@@ -16,12 +16,13 @@ Route::get('/', function (){
     return view('layouts.includes.pages.users.index');
 });
 
-
-
 Route::get('/dashboard', [DashboardController::class, 'index']);
-Route::resource('/masyarakat', MasyarakatController::class);
-Route::resource('/pegawai', PegawaiController::class);
-Route::resource('/kategori', KategoriPengaduanController::class);
+
+// PERBAIKAN UTAMA: Menghilangkan tanda / di depan nama resource agar URL detail (/masyarakat/{id}) tidak macet
+Route::resource('masyarakat', MasyarakatController::class);
+Route::resource('pegawai', PegawaiController::class);
+Route::resource('kategori', KategoriPengaduanController::class);
+
 Route::get('/laporanmasuk',[LaporanMasukController::class, 'index']);
 Route::get('/laporanmasuk/detail/{id}',[LaporanMasukController::class, 'detail']);
 Route::get('/generatereport', [GenerateReportController::class,'index']);
@@ -31,8 +32,9 @@ Route::get('/profile', [ProfileController::class, 'index']);
 Route::get('/profile/detail', [ProfileController::class, 'detail']);
 Route::get('/loginadmin', [LoginAdminController::class, 'index']);
 
-Route::resource('/pengaduanku', UserPengaduankuController::class);
+Route::resource('pengaduanku', UserPengaduankuController::class);
 Route::get('/profileusers',[UserProfileController::class, 'index']);
 
-//Authetication Admin
+//Authentication Admin
 Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan',[LaporanMasukController::class, 'getDataLaporan']);

@@ -23,13 +23,17 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        <!-- DATA AWAL BAWAAN ANDA (TIDAK AKAN HILANG) -->
                                         <tr>
                                             <td>1</td>
                                             <td>Kekerasan</td>
                                             <td>Deskripsi tentang jenis pengaduan kekerasan</td>
                                             <td>
-                                                <a href="/kategori/1/edit" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
+                                                <!-- PERBAIKAN: Tombol Detail garis tiga latar belakang biru -->
+                                                <a href="/kategori/1" class="btn btn-primary btn-xs" title="Detail Kategori">
+                                                    <li class="fa fa-bars"></li>
+                                                </a>
+                                                <a href="/kategori/1/edit" class="btn btn-warning btn-xs" title="Edit Kategori">
                                                     <li class="fa fa-edit"></li>
                                                 </a>
                                             </td>
@@ -39,12 +43,37 @@
                                             <td>Pencemaran</td>
                                             <td>Deskripsi tentang jenis pengaduan Pencemaran Lingkungan</td>
                                             <td>
-                                                <a href="kategori-add.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
+                                                <!-- PERBAIKAN: Tombol Detail garis tiga latar belakang biru -->
+                                                <a href="/kategori/2" class="btn btn-primary btn-xs" title="Detail Kategori">
+                                                    <li class="fa fa-bars"></li>
+                                                </a>
+                                                <a href="/kategori/2/edit" class="btn btn-warning btn-xs" title="Edit Kategori">
                                                     <li class="fa fa-edit"></li>
                                                 </a>
                                             </td>
                                         </tr>
+
+                                        <!-- DATA TAMBAHAN BARU DARI DATABASE -->
+                                        @php $no = 3; @endphp
+                                        @foreach($dataKategori as $row)
+                                            {{-- Menyaring agar data id 1 dan 2 dari DB tidak ganda dengan data statis di atas --}}
+                                            @if($row->id != 1 && $row->id != 2)
+                                                <tr>
+                                                    <td>{{ $no++ }}</td>
+                                                    <td>{{ $row->namakategori }}</td>
+                                                    <td>{{ $row->deskripsi }}</td>
+                                                    <td>
+                                                        <!-- PERBAIKAN: Tombol Detail garis tiga latar belakang biru -->
+                                                        <a href="/kategori/{{ $row->id }}" class="btn btn-primary btn-xs" title="Detail Kategori">
+                                                            <li class="fa fa-bars"></li>
+                                                        </a>
+                                                        <a href="/kategori/{{ $row->id }}/edit" class="btn btn-warning btn-xs" title="Edit Kategori">
+                                                            <li class="fa fa-edit"></li>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        @endforeach
                                         
                                     </tbody>
                                 </table>

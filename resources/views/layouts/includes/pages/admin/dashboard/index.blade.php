@@ -3,14 +3,15 @@
 @section('content')
 <section class="content">
     <div class="container-fluid">
-        <!-- 1. Baris Kotak Info Utama -->
+        <!-- 1. Baris Kotak Info Utama - 100% DESAIN ASLI ANDA -->
         <div class="row pt-3">
             <div class="col-12 col-sm-6 col-md-3">
                 <div class="info-box">
                     <span class="info-box-icon bg-info elevation-1"><i class="fas fa-users"></i></span>
                     <div class="info-box-content">
                         <span class="info-box-text">Masyarakat</span>
-                        <span class="info-box-number">10</span>
+                        <!-- PERBAIKAN: Mengambil angka riil dari database -->
+                        <span class="info-box-number">{{ $jumlahMasyarakat ?? 0 }}</span>
                     </div>
                 </div>
             </div>
@@ -20,7 +21,8 @@
                     <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-book"></i></span>
                     <div class="info-box-content">
                         <span class="info-box-text">Kategori Pengaduan</span>
-                        <span class="info-box-number">10</span>
+                        <!-- PERBAIKAN: Mengambil angka jumlah total kategori dari database -->
+                        <span class="info-box-number">{{ \App\Models\KategoriPengaduan::count() }}</span>
                     </div>
                 </div>
             </div>
@@ -30,7 +32,8 @@
                     <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-retweet"></i></span>
                     <div class="info-box-content">
                         <span class="info-box-text">Laporan Pengaduan</span>
-                        <span class="info-box-number">1.000</span>
+                        <!-- PERBAIKAN: Mengambil angka total seluruh aduan (New + Process + Selesai) -->
+                        <span class="info-box-number">{{ ($jumlahNew ?? 0) + ($jumlahProcess ?? 0) + ($jumlahSelesai ?? 0) }}</span>
                     </div>
                 </div>
             </div>
@@ -40,13 +43,14 @@
                     <span class="info-box-icon bg-success elevation-1"><i class="fas fa-envelope"></i></span>
                     <div class="info-box-content">
                         <span class="info-box-text">Laporan Baru</span>
-                        <span class="info-box-number">200</span>
+                        <!-- PERBAIKAN: Mengambil angka laporan status 'New' dari database -->
+                        <span class="info-box-number">{{ $jumlahNew ?? 0 }}</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 2. Baris Tabel Data -->
+        <!-- 2. Baris Tabel Data - 100% DESAIN ASLI ANDA -->
         <div class="row mt-3">
             <div class="col-md-12">
                 <div class="card">
@@ -65,17 +69,25 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>12-12-2022</td>
-                                    <td>Limbah Pabrik ABCD</td>
-                                    <td>Pencemaran</td>
-                                    <td>
-                                        <button class="btn btn-primary btn-sm">
-                                            <i class="fas fa-list"></i>
-                                        </button>
-                                    </td>
-                                </tr>
+                                {{-- DATA TAMBAHAN BARU DARI DATABASE --}}
+                                @forelse($laporanTerbaru as $key => $row)
+                                    <tr>
+                                        <td>{{ $key + 1 }}</td>
+                                        <td>{{ $row->tanggalpengaduan }}</td>
+                                        <td>{{ $row->judul }}</td>
+                                        <td>{{ $row->nama_kategori ?? '-' }}</td>
+                                        <td>
+                                            <!-- PERBAIKAN: Mengubah button menjadi tag link aktif rute detail dengan ikon garis 3 background biru -->
+                                            <a href="/laporanmasuk/detail/{{ $row->id }}" class="btn btn-primary btn-sm" title="Detail Laporan">
+                                                <i class="fas fa-bars"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="5" class="text-center p-3">Belum ada data laporan masuk yang terdaftar.</td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>

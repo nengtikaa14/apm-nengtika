@@ -17,7 +17,7 @@ return new class extends Migration
              $table->foreign('masyarakat_id')->references('id')->on('users')->onUpdateCascade()->onDeleteCascade();
         });
         // Relasi Tanggapan Ke pengaduan dan Users
-        Schema::table('tangapan', function (Blueprint $table){
+        Schema::table('tanggapan', function (Blueprint $table){
              $table->foreign('users_id')->references('id')->on('users')->onUpdateCasCade()->onDeleteCascade();
              $table->foreign('pengaduan_id')->references('id')->on('pengaduan')->onUpdateCascade()->onDeleteCascade();
         });

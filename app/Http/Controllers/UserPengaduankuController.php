@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pengaduan;
+use App\Models\KategoriPengaduan;
 use Illuminate\Http\Request;
 
 class UserPengaduankuController extends Controller
@@ -27,7 +29,39 @@ class UserPengaduankuController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Validasi data input dari form pengaduan user
+        $request->validate([
+            'selectKategori' => 'required',
+            'textJudul' => 'required',
+            'textIsiPengaduan' => 'required',
+            'fileFoto' => 'image|mimes:jpeg,png,jpg,gif|max:2048' // Membatasi format & ukuran gambar maks 2MB
+        ]);
+
+        $pengaduan = new Pengaduan();
+        
+        // Membaca ID Masyarakat yang sedang login. Jika belum ada sistem auth, otomatis default ke angka 1
+        $pengaduan->masyarakat_id = auth()->id() ?? 1; 
+        $pengaduan->kategori_id = $request->selectKategori;
+        $pengaduan->judul = $request->textJudul;
+        $pengaduan->tanggalpengaduan = now()->format('Y-m-d');
+        $pengaduan->isipengaduan = $request->textIsiPengaduan;
+        $pengaduan->status = 'New'; // Status default awal pengaduan masuk
+
+        // PROSES UPLOAD GAMBAR BARU:
+        if ($request->hasFile('fileFoto')) {
+            $file = $request->file('fileFoto');
+            $namaFoto = time() . '_' . $file->getClientOriginalName();
+            
+            // Gambar akan otomatis masuk ke folder: public/assets/img/pengaduan/
+            $file->move(public_path('assets/img/pengaduan'), $namaFoto); 
+            $pengaduan->foto = $namaFoto;
+        } else {
+            $pengaduan->foto = null; // Diisi kosong jika user tidak mengunggah foto (Aman karena DB sudah Allow NULL)
+        }
+
+        $pengaduan->save();
+
+        return redirect('/pengaduanku');
     }
 
     /**
